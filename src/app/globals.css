@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+:root {
+  --cc-orange: #FF641A;
+  --cc-orange-light: #FF8A50;
+  --cc-orange-dark: #E5520F;
+  --cc-bg: #FAFAFA;
+  --cc-card: #FFFFFF;
+  --cc-text: #1A1A2E;
+  --cc-text-secondary: #6B7280;
+  --cc-text-muted: #9CA3AF;
+  --cc-border: #F3F4F6;
+  --cc-green: #10B981;
+  --cc-red: #EF4444;
+  --cc-blue: #3B82F6;
+  --cc-gold: #F59E0B;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-weight: 300;
+  font-style: normal;
+  src: url('https://fonts.gstatic.com/s/poppins/v21/pxiByp8kv8JHgFVrLDz8Z1xlFQ.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Poppins';
+  font-weight: 400;
+  font-style: normal;
+  src: url('https://fonts.gstatic.com/s/poppins/v21/pxiEyp8kv8JHgFVrJJfecg.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Poppins';
+  font-weight: 600;
+  font-style: normal;
+  src: url('https://fonts.gstatic.com/s/poppins/v21/pxiByp8kv8JHgFVrLEj6Z1xlFQ.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Poppins';
+  font-weight: 700;
+  font-style: normal;
+  src: url('https://fonts.gstatic.com/s/poppins/v21/pxiByp8kv8JHgFVrLCz7Z1xlFQ.woff2') format('woff2');
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #F0F0F0;
+  color: var(--cc-text);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Phone Frame */
+.phone-frame {
+  width: 390px;
+  height: 844px;
+  background: var(--cc-bg);
+  border-radius: 48px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.3), 0 0 0 2px #1a1a1a, 0 0 0 6px #333, 0 0 0 8px #1a1a1a;
+  display: flex;
+  flex-direction: column;
+}
+.phone-frame::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 126px;
+  height: 34px;
+  background: #1a1a1a;
+  border-radius: 0 0 20px 20px;
+  z-index: 50;
+}
+
+/* Scrollable Content */
+.screen-content {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 90px;
+  scrollbar-width: none;
+}
+.screen-content::-webkit-scrollbar { display: none; }
+
+/* Tab Bar */
+.tab-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 84px;
+  background: white;
+  border-top: 1px solid var(--cc-border);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-around;
+  padding-top: 8px;
+  padding-bottom: 28px;
+  z-index: 40;
+}
+.tab-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+.tab-item svg { width: 24px; height: 24px; }
+.tab-item span {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--cc-text-muted);
+}
+.tab-item.active svg { color: var(--cc-orange); }
+.tab-item.active span { color: var(--cc-orange); font-weight: 600; }
+
+/* Center Enter Button */
+.enter-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--cc-orange), var(--cc-orange-light));
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: -20px;
+  box-shadow: 0 4px 15px rgba(255,100,26,0.4);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.enter-btn:hover { transform: scale(1.05); }
+.enter-btn svg { width: 28px; height: 28px; color: white; }
+
+/* Cards */
+.card {
+  background: var(--cc-card);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.card-accent {
+  border-top: 3px solid var(--cc-orange);
+}
